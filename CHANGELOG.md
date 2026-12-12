@@ -4,6 +4,31 @@ Tags are `vMAJOR.MINOR.PATCH`. A work copy merges a tag; make-tanakh-grammar pin
 Each entry has a **Format changes** section for the stable formats listed in `docs/related-repos.md`, section 4:
 what changed and how existing files move over. Before 1.0 a breaking format change raises the minor version.
 
+## v0.16.0
+
+**New Testament chapters in the language repositories** (make-tanakh-work's request, 2026-12-12: Viennese Matthew in
+bar-wien, Bern German John and Ephesians in gsw-be; the format is make-tanakh-review's FORMAT.md section 3, *New
+Testament books*, at make-tanakh-review 0a84e7f4, which pins greek-nt-clause-layout v0.11 in its template).
+
+- **`publish_repo.py`** no longer leaves the NT out. NT chapters go through the same gate, convert, screen, compare and
+  apply. `.units` are cut on the greek-nt-clause-layout revision pinned in the clone's `.tanakh/layout.json`
+  (`data/clauses.parquet`, checked by its SHA256SUMS, cached in `download/greek-nt-clause-layout/<revision>/`): the key is
+  the layout's `clause` column (or the line's own `first`), the span's end the clause's highest `last`, `/2` for a clause
+  met again in the verse, as `layout_keys.py` reads them. Glosses count `grc:` lexemes; the NT status labels come from
+  `header.nt`. A book whose testament has no layout revision in the clone is left out.
+- Checked on Bern German John and Ephesians (a dry run into a scratch clone with the layout pin at v0.11, 5149284d):
+  20 chapters converted, 7 held back by the screen against Bietenhard, and make-tanakh-review's `validate.mjs --keys`
+  passes on all 949 chapters. John 1:1 and Ephesians 1:1 give the keys in FORMAT.md.
+
+**Format changes:** none here (the NT format is make-tanakh-review's).
+
+## v0.15.1
+
+- **Open Bible Stories pinned at bible-story-builder 181e828f** (2026-11-27), which fixes `JOH 1:29` in 10/48.md to
+  JHN; `setup.py` no longer maps it. Only that line changed; the reading list is byte-identical.
+
+**Format changes:** none.
+
 ## v0.15.0
 
 **The split engine handed over to lexeme-aligner** (agreed by the user 2026-11-28).
