@@ -4,6 +4,21 @@ Tags are `vMAJOR.MINOR.PATCH`. A work copy merges a tag; make-tanakh-grammar pin
 Each entry has a **Format changes** section for the stable formats listed in `docs/related-repos.md`, section 4:
 what changed and how existing files move over. Before 1.0 a breaking format change raises the minor version.
 
+## v0.15.0
+
+**The split engine handed over to lexeme-aligner** (agreed by the user 2026-11-28).
+
+- The engine of `scripts/morphs.py` (`detect_tone`, `Morph`, `clusters`, `ToneSpec`, `ToneMorph`, `Segmenter`; lines
+  107-976 of v0.14.0) is now bcv-commons split engine 1.0.0, kept by lexeme-aligner, pinned in `scripts/split_engine/`
+  (from the HF dataset bcv-commons/split-engine `1.0.0/` at `v1.0.0`; every file checked against SHA256SUMS, whose
+  sha256 `test_split_engine.py` pins). `morphs.py` imports it and keeps the store tooling; every name stays
+  `morphs.<name>`, so nothing that imports morphs changes. A change to the engine is now a request to lexeme-aligner.
+- Checked: the published engine is byte-identical to those lines; every corpus word of the local projects with morph
+  entries (14 Kuni projects, Zinza; 16,883 and 18,821 words) splits identically before and after, with and without
+  tones, and rebuilds the same; all tests pass. lexeme-aligner checked the same over the six published bundles.
+
+**Format changes:** none (`bcv-segfacts/0.1` is lexeme-aligner's now).
+
 ## v0.14.1
 
 - **`publish_repo.py --apply` in a fresh clone** (reported by the work copy): a fresh `git clone` has only a local

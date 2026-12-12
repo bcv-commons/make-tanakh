@@ -150,6 +150,20 @@ Hebrew-numbered verse (checked on Jonah 2:1 = 1:17).
   question; the recipes in `docs/language-store/grambank_recipes.tsv` decide features from a Bible corpus. No
   Grambank language values enter a store.
 
+## scripts/split_engine/: the split engine (in git)
+
+- **What:** `bcv_segment.py`, the engine that splits a written word into its parts from the store's morph entries
+  (`detect_tone`, `Morph`, `clusters`, `ToneSpec`, `ToneMorph`, `Segmenter`), with its LICENSE, README, CHANGELOG,
+  VERSION and SHA256SUMS. `scripts/morphs.py` imports the engine from it and keeps the store tooling (load, measure,
+  try, audit, review). It also reads a `bcv-segfacts/0.1` bundle (`bcv_segment.load(<bundle dir>)`).
+- **From:** bcv-commons split engine **1.0.0**: Hugging Face dataset bcv-commons/split-engine, folder `1.0.0/`, tag
+  `v1.0.0` (revision ec6717cc6d1d13cb4602fc17239955fa4e7c10fb); the same files in bcv-commons/lexeme-aligner
+  `pipeline/split_engine/`, tag `split-engine-v1.0.0`. The sha256 of SHA256SUMS is pinned in
+  `scripts/tests/test_split_engine.py`, which checks every file against it. Taken from make-tanakh v0.14.0's
+  `morphs.py` verbatim; kept by lexeme-aligner since 2026-11-28, so a change to the engine goes to them as a request
+  and comes back as a new version (byte-identical within a major version).
+- **Licence:** MIT.
+
 ## docs/register/parameters.tsv: the register's questionnaire (in git)
 
 - **What:** 1,161 typological questions (id, question, codes, group, type, source) that a register `feature` entry's
