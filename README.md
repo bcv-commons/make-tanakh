@@ -59,7 +59,7 @@ the git-ignored `.env` in the repository folder (or the environment):
 - `DBT_API_KEY=…` for languages only on the Digital Bible Platform (free at https://4.dbt.io).
 
 **Your work as a website:** `python3 scripts/build_site.py --preview`, then open `build/site/index.html`. To put it
-online: [`docs/website.md`](docs/website.md).
+online: [`docs/website.md`](docs/website.md). The drafts can also go to a repository of their own: *Publishing*, below.
 
 **Two small demo projects** show a project after some work, each with its store, wiki and alignments:
 
@@ -92,12 +92,14 @@ orig/                                                                           
   grc/          Berean Greek Bible (BGB), the BSB's Greek    mat001.txt … (+ _notes.txt)
   grc-rp/       Robinson-Pierpont 2018, the MSB's Greek      mat001.txt … (+ _notes.txt)
   vrs/          Hebrew -> BSB verse numbering maps
-import/         existing translations, by licence (CC0/, CC-BY/, CC-BY-SA/, non-free/, ...)
+import/         existing translations, by licence (CC0/, CC-BY/, CC-BY-SA/, CC-NC/, CC-ND/, non-free/)
   <language>/<edition>/   edition.yaml + text/ (the text is fetched, not kept in git)
 export/         our drafts, public domain (CC0)
   <language>/<lang>_BSB/  one project: project.yaml, status.yaml + STATUS.md, CREDITS.md
     <code>/     <code>NNN.txt, <code>NNN_notes.md, <code>NNN_footnotes.txt, style guide
     _eval/      test drafts and reports; _eval/local/ is not in git
+local_output/   derived work that may not be public, for its rights holder (docs/licensing.md)  *
+publish.yaml.example  the publishing names: copy to publish.yaml in a work copy
 books.tsv       book codes, names, chapter counts
 docs/           onboarding, workflow, configuration, sources, licensing, formats, related repos, prompt templates
 scripts/        conversion, prompts, checks
@@ -105,7 +107,8 @@ scripts/        conversion, prompts, checks
 download/       raw source files                                                       *
 ```
 
-`*` Not in git: `scripts/setup.py` downloads the sources at pinned versions and builds these folders. The
+`*` Not in git. `scripts/setup.py` downloads the sources at pinned versions and builds their folders;
+`local_output/` appears only when a project needs it. The
 `_notes.txt` files hold each Greek text's own notes (the BGB's footnotes; Robinson-Pierpont's differences from
 Nestle-Aland). All files use the **BSB book codes** (`gen`, `1ki`, `jhn`, …) plus a three-digit chapter number.
 
@@ -119,8 +122,9 @@ Requirements: Python 3 with PyYAML and `usfmtc`; numpy and scipy for the style c
 if installed, for better alignment lexicons (`scripts/align.py`; see `docs/onboarding.md`, *External tools*); pysword
 for the second-draft model's Greek source (`import/CC0/ell/vamvas/`).
 
-In [Claude Code](https://claude.com/claude-code), `CLAUDE.md` gives the rules and four skills guide the main tasks:
-`import-edition`, `new-project`, `learn-language` (a language the model doesn't know) and `draft-chapter`.
+In [Claude Code](https://claude.com/claude-code), `CLAUDE.md` gives the rules and five skills guide the main tasks:
+`import-edition`, `new-project`, `learn-language` (a language the model doesn't know), `draft-chapter` and
+`audit-store` (checks a language store's affixes on the words they split).
 
 1. **Sources** (about a minute): `python3 scripts/setup.py`. For the Tanakh add the Hebrew clause layouts:
    `--heb bhsa,bcv-query`. BHSA (the default drafting layout) needs `text-fabric` and is for non-commercial use only.
@@ -134,6 +138,23 @@ In [Claude Code](https://claude.com/claude-code), `CLAUDE.md` gives the rules an
    skill runs this.
 
 Once per clone, before your first commit: `git config core.hooksPath .githooks` (runs the double check).
+
+**Stories:** `python3 scripts/stories.py build <story> --project <project>` puts together the verses a story reads, in
+its order, from a project's drafts. `python3 scripts/setup.py --only stories` fetches the reading list of the Open
+Bible Stories: [`docs/stories.md`](docs/stories.md).
+
+## Publishing
+
+Two tools publish a project from a work copy. Both are a dry run unless you add `--apply`:
+
+- `python3 scripts/publish_repo.py <project> --repo <clone>` converts the drafts for their language repository (one
+  CC0 repository per language or dialect). It checks each chapter first and leaves out those that may not be
+  published. `--apply` commits in the clone; you push.
+- `python3 scripts/publish_hf.py <project>` uploads the language analysis (store, wiki, review overviews, chapter
+  notes) to your Hugging Face dataset. `--apply` can't be undone.
+
+The names come from `publish.yaml` in the work copy (copy `publish.yaml.example`) and from each project's `publish:`
+block. Setup and checks: [`docs/publishing.md`](docs/publishing.md).
 
 ## Licence
 
